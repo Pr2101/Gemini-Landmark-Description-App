@@ -1357,8 +1357,15 @@
                 const languagePrompt = currentOutputLang !== 'en' 
                     ? `Please respond in ${document.getElementById('outputLang').options[document.getElementById('outputLang').selectedIndex].text}. `
                     : '';
-                const response = await window.api.sendText(languagePrompt + text);
-                addMessage(response);
+                const response = await fetch('/send-text', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ text: languagePrompt + text }),
+                });
+                const data = await response.json();
+                addMessage(data);
             } catch (error) {
                 addMessage('Error: ' + error);
             } finally {
@@ -1374,8 +1381,15 @@
 
             showLoading();
             try {
-                const response = await window.api.sendImage(currentImageData);
-                addMessage(response);
+                const response = await fetch('/send-image', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ imageData: currentImageData }),
+                });
+                const data = await response.json();
+                addMessage(data);
             } catch (error) {
                 addMessage('Error: ' + error);
             } finally {
@@ -1503,11 +1517,18 @@
             
             try {
                 const languagePrompt = `Please translate the following text to ${targetLang}. Only respond with the direct translation, no additional text: `;
-                const response = await window.api.sendText(languagePrompt + text);
-                addMessage(response);
+                const response = await fetch('/send-text', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ text: languagePrompt + text }),
+                });
+                const data = await response.json();
+                addMessage(data);
                 
                 // Speak the translated text
-                const utterance = new SpeechSynthesisUtterance(response);
+                const utterance = new SpeechSynthesisUtterance(data);
                 
                 // Try to match the language code for speech
                 const langCode = getLangCodeForSpeech(targetLang);
@@ -1555,7 +1576,8 @@
                 'korean': 'ko-KR',
                 'chinese': 'zh-CN',
                 'hindi': 'hi-IN',
-                'arabic': 'ar-SA'
+                'arabic': 'ar-SA',
+                'auto': 'en-US' // Default for auto-detect
             };
             
             const langKey = language.toLowerCase();
@@ -2021,7 +2043,14 @@
                 plannerResult.innerHTML = '<div class="loading">Generating your personalized travel plan</div>';
                 plannerResult.style.display = 'block';
 
-                const plan = await window.api.generateHolidayPlan(destination, days);
+                const response = await fetch('/generate-holiday-plan', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ destination, days }),
+                });
+                const plan = await response.json();
                 
                 // Convert the plan text to HTML with proper formatting
                 const formattedPlan = plan.split('\n').map(line => {

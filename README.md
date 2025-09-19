@@ -75,65 +75,61 @@ The **Gemini Landmark Description App** uses **AI to identify landmarks from ima
 
 ## 🛠 Tech Stack
 
-* **Frontend**: Next.js 14, TypeScript, Tailwind CSS
-* **AI Engine**: Google Gemini AI
-* **APIs**: Wikipedia API, Currency API, Weather API, Maps API
-* **Accessibility**: Voice recognition, text-to-speech, translation
+*   **Frontend**: HTML, CSS, JavaScript (client-side)
+*   **Backend**: Node.js, Express.js
+*   **AI Engine**: Google Gemini AI
+*   **APIs**: Wikipedia API, Frankfurter API (Currency), WeatherAPI.com, OpenStreetMap & OSRM (Maps)
+*   **Dependencies**: Axios, Dotenv
+*   **Accessibility**: Web Speech API (Voice recognition, text-to-speech, translation)
 
 ---
 
 ## 🚀 How to Run
 
-1. Clone the repository:
+1.  **Clone the repository:**
 
-   ```sh
-   git clone https://github.com/your-username/gemini-landmark-description-app.git
-   cd gemini-landmark-description-app
-   ```
+    ```sh
+    git clone https://github.com/your-username/gemini-landmark-description-app.git
+    cd gemini-landmark-description-app
+    ```
 
-2. Install dependencies:
+2.  **Install dependencies:**
 
-   ```sh
-   npm install
-   ```
+    ```sh
+    npm install
+    ```
 
-3. Add environment variables in `.env.local`:
+3.  **Set up environment variables:**
 
-   ```
-   GEMINI_API_KEY=your_gemini_api_key
-   WIKIPEDIA_API_URL=https://en.wikipedia.org/api/rest_v1
-   CURRENCY_API_KEY=your_currency_api_key
-   WEATHER_API_KEY=your_weather_api_key
-   MAPS_API_KEY=your_maps_api_key
-   ```
+    Create a `.env` file in the project root with the following content (replace placeholders with your actual keys):
 
-4. Start the development server:
+    ```
+    GEMINI_API_KEY=your_gemini_api_key
+    WEATHER_API_KEY=your_weather_api_key
+    # Note: Wikipedia API and Frankfurter API do not require API keys for basic usage.
+    ```
 
-   ```sh
-   npm run dev
-   ```
+4.  **Start the Node.js Express server:**
 
-5. Open in browser:
+    ```sh
+    npm start
+    ```
 
-   ```
-   http://localhost:3000
-   ```
+5.  **Open in browser:**
+
+    Navigate to `http://localhost:3000` in your web browser.
 
 ---
 
 ## 📂 Project Structure
 
 ```
-Gemini-Landmark-App/
-│── public/                 # Static assets (icons, images)
-│── src/
-│   ├── components/         # UI components
-│   ├── pages/              # Next.js pages
-│   ├── services/           # API integration (Gemini, Wikipedia, etc.)
-│   ├── hooks/              # Custom hooks
-│   ├── styles/             # Tailwind & global styles
-│   └── utils/              # Helper functions
-│── .env.local              # Environment variables
+Gemini-Landmark-Description-App/
+│── GeminiLandmarkApp/  # Frontend assets (HTML, CSS, Images)
+│   ├── Images/         # Static images for the UI
+│   └── index.html      # Main application frontend file
+│── server.js           # Node.js Express backend server
+│── .env                # Environment variables
 │── package.json
 │── README.md
 ```
